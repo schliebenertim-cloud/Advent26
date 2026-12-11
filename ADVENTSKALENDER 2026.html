@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light" style="color-scheme: light;"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ADVENTSKALENDER 2026</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito+Sans:wght@400;700&amp;display=swap">
+<style>
+:root{--bg:#0e2a26;--bg2:#1b4a3f;--ink:#fbf4e4;--mute:#b8cfc4;--gold:#f0bf55;--red:#b5283c;--red2:#8e1f30;--grn:#2f6b5a;--grn2:#245244;--card:#fff8e8;--cardink:#2a2230;--snow:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#f6efe0;--bg2:#e3efe6;--ink:#2a2230;--mute:#4f6a60;--snow:#cfe3ef}}
+:root[data-theme="light"]{--bg:#f6efe0;--bg2:#e3efe6;--ink:#2a2230;--mute:#4f6a60;--snow:#cfe3ef}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:radial-gradient(circle at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--ink);font:16px/1.5 "Nunito Sans",system-ui,sans-serif;min-height:100vh}
+#snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#snow i{position:absolute;top:-24px;color:var(--snow);opacity:.75;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(112vh) rotate(200deg)}}
+header,main,footer{position:relative;z-index:1}
+header{text-align:center;padding:18px 16px 4px;max-width:680px;margin:0 auto}
+.scene{width:100%;max-width:520px;height:auto;display:block;margin:0 auto}
+h1{font:400 clamp(30px,7vw,46px)/1.1 "Young Serif",Georgia,serif;margin:4px 0 8px;color:var(--gold)}
+header p{margin:0;color:var(--mute)}
+.score{display:inline-block;margin-top:12px;padding:5px 16px;border:1px solid var(--gold);border-radius:99px;color:var(--gold);font-weight:700}
+.sr{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:14px}
+.gap{width:16px}
+.sl{display:flex;flex-direction:column;align-items:center;width:32px}
+.sl b{width:32px;height:40px;border-radius:6px;background:rgba(127,160,140,.16);border:1px solid var(--mute);display:flex;align-items:center;justify-content:center;font:400 21px "Young Serif",Georgia,serif;color:var(--mute)}
+.sl.on b{background:var(--gold);color:#2a2230;border-color:var(--gold)}
+button.sl{background:none;border:0;padding:0;cursor:pointer;color:inherit;font:inherit}
+.sl.mt b{border-style:dashed}
+.sl.pt b{background:var(--card);color:var(--cardink);border-color:var(--gold)}
+.sl:is(button):focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+.pool{margin-top:12px}
+.cap{font-size:13px;color:var(--mute);margin:12px 0 0}
+.win{color:var(--gold);font-weight:700;margin:12px 0 0}
+.sl i{font:700 10px "Nunito Sans",sans-serif;color:var(--mute);font-style:normal;margin-top:2px}
+.hint2{margin:10px 0 0;font-size:15px;color:var(--gold);font-weight:700}
+main{max-width:780px;margin:0 auto;padding:18px 16px 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px}
+.door{aspect-ratio:3/4;border:0;border-radius:12px 12px 4px 4px;color:#fff;font:400 32px "Young Serif",Georgia,serif;cursor:pointer;position:relative;background:linear-gradient(160deg,var(--red),var(--red2));box-shadow:inset 0 0 0 3px rgba(240,191,85,.55),0 6px 14px rgba(0,0,0,.3);transition:transform .25s}
+.door.c0{background:linear-gradient(160deg,var(--grn),var(--grn2))}
+.door::before{content:"✦";position:absolute;top:6px;left:0;right:0;font:14px sans-serif;color:var(--gold)}
+.door:hover{transform:rotateY(-14deg) translateY(-2px)}
+.door.locked{filter:saturate(.4) brightness(.75)}
+.door.locked::after{content:"🔒";position:absolute;bottom:6px;right:8px;font-size:13px}
+.door.ok,.door.no{background:var(--card);color:var(--cardink);box-shadow:inset 0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.3)}
+.door .em{font-size:40px;line-height:1}
+.door small{position:absolute;bottom:5px;left:0;right:0;font:700 12px "Nunito Sans",sans-serif;opacity:.7}
+.door.no .em{opacity:.55}
+.door.today{outline:3px solid var(--gold);outline-offset:3px}
+.door:focus-visible,.btn:focus-visible,.gear:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.shake{animation:sh .4s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+dialog{border:0;border-radius:16px;padding:0;max-width:min(480px,92vw);width:100%;background:var(--card);color:var(--cardink);box-shadow:0 20px 60px rgba(0,0,0,.55);border-top:6px solid var(--red)}
+dialog::backdrop{background:rgba(5,20,16,.75)}
+dialog[open]{animation:op .35s ease-out}
+@keyframes op{from{transform:scale(.7) rotateY(60deg);opacity:0}}
+.in{padding:24px 22px 22px;text-align:center}
+.nr{font:400 15px "Young Serif",Georgia,serif;color:#9b2335}
+.q{font:400 22px/1.35 "Young Serif",Georgia,serif;margin:8px 0 16px;white-space:pre-line}
+.q.big{font-size:44px;line-height:1.3;letter-spacing:3px}
+.bigem{font-size:64px;line-height:1.1;margin:4px 0}
+.ans{margin:0 0 12px;padding:12px;border-radius:10px;background:#f3e6c4;font-weight:700}
+.tile{display:inline-flex;width:48px;height:58px;align-items:center;justify-content:center;border-radius:8px;background:var(--gold);font:400 30px "Young Serif",Georgia,serif}
+.good{font:400 22px "Young Serif",Georgia,serif;color:#1f8a4c;margin:0}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:99px;padding:11px 22px;font:700 16px "Nunito Sans",sans-serif;cursor:pointer;background:var(--grn);color:#fff}
+.btn.no{background:#c8415f}.btn.ghost{background:transparent;color:#6b5f78}
+.hint{font-size:14px;color:#6b5f78;margin:0 0 14px;min-height:1.2em}
+.fld{width:100%;padding:10px;border:1px solid #bfb49a;border-radius:8px;font:inherit;background:#fff;color:#2a2230;margin-bottom:8px}
+#adm .in{text-align:left;max-height:82vh;overflow:auto}
+.rw{margin:0 0 12px;padding-top:10px;border-top:1px solid #e3dcc6}
+.lb,.rw label{font-weight:700;font-size:14px;display:block;margin-top:8px}
+.rw .fld{margin-top:4px;margin-bottom:6px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding-bottom:24px}
+.gear{background:none;border:0;color:var(--mute);font:inherit;text-decoration:underline;cursor:pointer;margin-top:6px}
+.door .lt{position:absolute;top:6px;right:6px;min-width:26px;height:30px;padding:0 4px;border-radius:6px;background:var(--gold);color:#2a2230;font:400 19px "Young Serif",Georgia,serif;display:flex;align-items:center;justify-content:center}
+.tile{width:64px;height:76px;font-size:42px}
+.ql{display:block}
+.ql.big{font-size:44px;line-height:1.3;letter-spacing:3px}
+.door.solv:not(.ok){grid-column:span 2;aspect-ratio:auto;min-height:120px;background:linear-gradient(160deg,#f0bf55,#c9942e);color:#2a2230;box-shadow:inset 0 0 0 3px rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.3)}
+.door.solv{grid-column:span 2;aspect-ratio:auto;min-height:120px}
+.door.solv .em{font-size:44px}
+.door.solv::before{content:""}
+dialog .sl i{color:#6b5f78}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>artifact-sync,artifact-local{display:contents}</style></head>
+<body>
+<div id="snow" aria-hidden="true"></div>
+<header>
+  <svg class="scene" viewBox="0 0 520 150" aria-hidden="true">
+    <circle cx="430" cy="36" r="20" fill="#f6e7b0"></circle><circle cx="438" cy="31" r="18" fill="#12332d" opacity=".85"></circle>
+    <g fill="#f0bf55"><circle cx="60" cy="24" r="2"></circle><circle cx="150" cy="14" r="2.5"></circle><circle cx="260" cy="30" r="2"></circle><circle cx="350" cy="12" r="2"></circle><circle cx="480" cy="70" r="2"></circle></g>
+    <path d="M0 150V112q70-26 140-8t140 4 130-14 110 10v46z" fill="#eef5f2"></path>
+    <g fill="#1d5a43"><path d="M60 118l24-52 24 52z"></path><path d="M52 124l32-56 32 56z" opacity=".9"></path><path d="M400 120l20-44 20 44z"></path><path d="M392 126l28-48 28 48z" opacity=".9"></path></g>
+    <g fill="#f0bf55"><circle cx="78" cy="92" r="3"></circle><circle cx="92" cy="106" r="3"></circle><circle cx="70" cy="110" r="3"></circle><circle cx="414" cy="98" r="3"></circle><circle cx="428" cy="108" r="3"></circle></g>
+    <rect x="215" y="82" width="80" height="48" fill="#7b2a2a"></rect><path d="M205 84l50-36 50 36z" fill="#f4f7f6"></path>
+    <rect x="232" y="96" width="16" height="16" fill="#f0bf55"></rect><rect x="266" y="96" width="16" height="16" fill="#f0bf55"></rect><rect x="250" y="108" width="14" height="22" fill="#4a1a1a"></rect>
+    <rect x="272" y="52" width="10" height="18" fill="#5c2020"></rect>
+  </svg>
+  <h1 id="ttl">ADVENTSKALENDER 2026</h1>
+  <div class="score" id="score" aria-live="polite">0 von 24 Rätseln gelöst</div>
+  <div id="slots" aria-live="polite"></div>
+</header>
+<main><div class="grid" id="grid"></div></main>
+<footer><button class="gear" id="gear">Einstellungen</button></footer>
+<dialog id="dlg"><div class="in" id="box"></div></dialog>
+<dialog id="adm"><div class="in" id="abox"></div></dialog>
+
+<script>
+var R=/*D*/[{"q":"🏠👦😱🪤🍕","a":"Kevin|Allein zu Haus|Kevin allein zu Haus","e":"🏠"},{"q":"Ich trage Puderzucker wie Schnee auf dem Rücken\nund heiße wie ein Gang im Berg, in den sich Bergleute bücken.","a":"Christstollen|Stollen","e":"🍞"},{"q":"💚😠🐕🎁🏔️","a":"Grinch|Der Grinch","e":"💚"},{"q":"🎼⛪🎻🎺🇩🇪\nWelcher Komponist schrieb das berühmte Weihnachtsoratorium?","a":"Bach|Johann Sebastian Bach|J S Bach","e":"🎼"},{"q":"3️⃣🌰👸🏇❄️","a":"Drei Haselnüsse für Aschenbrödel|Aschenbrödel|Drei Haselnüsse|Haselnüsse","e":"🌰"},{"q":"Ich bin ein Apfel, doch nicht roh,\nim Ofen werd ich weich und heiß.\nMit Marzipan und Zimt bin ich so froh,\nmein Duft zieht durchs Haus ganz leis.","a":"Bratapfel","e":"🍎"},{"q":"🚂🧊🔔🎅🧒","a":"Polarexpress|Der Polarexpress|Polar Express","e":"🚂"},{"q":"Welcher König wollte das Kind in Bethlehem töten lassen, sodass die Heilige Familie nach Ägypten fliehen musste?","a":"Herodes|König Herodes","e":"👑"},{"q":"🫏🤰🧔🚪❌🏨","a":"Herbergssuche|Die Herbergssuche|Herberge","e":"🏨"},{"q":"Zum Christkind schickt man mich mit Bedacht,\nmit Bleistift und mit Mühe geschrieben.\nIch werde auf das Fensterbrett gebracht\nund bin am nächsten Morgen verschwunden geblieben.","a":"Wunschzettel|Wunschliste","e":"📝"},{"q":"Im Lied von den zwölf Weihnachtstagen kommt jeden Tag ein neues Geschenk dazu, und alle bisherigen werden noch einmal gezählt: am 1. Tag 1 Geschenk, am 2. Tag 2 plus 1, am 3. Tag 3 plus 2 plus 1 und so weiter. Wie viele Geschenke sind es, wenn man alle zwölf Tage zusammenzählt?","a":"364","e":"🎁"},{"q":"🧓💰👻👻👻🎄","a":"Scrooge|Ebenezer Scrooge","e":"👻"},{"q":"Ich dampfe heiß, ich duft nach Zimt,\nmit Nelken, Orangen, Sternanis.\nWer mich auf dem Markt in Händen nimmt,\ndem wird gleich warm, das ist gewiss.","a":"Glühwein","e":"🍷"},{"q":"🔔🛷🐴🎶","a":"Jingle Bells","e":"🔔"},{"q":"🇳🇱🇧🇪🍪🪵🌰","a":"Spekulatius|Spekulatiusplätzchen","e":"🍪"},{"q":"🎅🥛❓🇺🇸","a":"Plätzchen|Kekse|Cookies","e":"🥛"},{"q":"🥒🎄🔎🎁","a":"Weihnachtsgurke|Gurke","e":"🥒"},{"q":"🌰🔨🪖🩰🎼","a":"Nussknacker|Der Nussknacker","e":"🩰"},{"q":"Welche fränkische Stadt ist berühmt für ihren Christkindlesmarkt, bei dem das Christkind von einer Kirche aus einen Prolog spricht?","a":"Nürnberg|Nuernberg","e":"⛪"},{"q":"⏮️🎄💔🎁","a":"Last Christmas","e":"💔"},{"q":"Im Sommer bin ich unscheinbar und grün,\nim Winter beginne ich rot zu glühn.\nDoch was wie Blüten aussieht, glaub es mir,\nsind Blätter nur, das sage ich dir.","a":"Weihnachtsstern|Poinsettie|Poinsettia","e":"🌺"},{"q":"👦👑🏰👴🇬🇧","a":"Der kleine Lord|Kleiner Lord","e":"🏰"},{"q":"👧🔥🕯️❄️🌙","a":"Das Mädchen mit den Schwefelhölzern|Schwefelhölzer|Mädchen mit den Streichhölzern|Streichholzmädchen","e":"🕯️"},{"q":"Welcher Evangelist erzählt die Weihnachtsgeschichte mit den Hirten auf dem Feld und der Krippe?","a":"Lukas|Lukasevangelium|Evangelium nach Lukas","e":"📖"}]/*E*/;
+var FINAL=/*F*/"Das war das letzte Türchen. Frohe Weihnachtenszeit!"/*G*/;
+var TITLE=/*T*/"ADVENTSKALENDER 2026"/*U*/;
+var LOES=/*L*/"FROHE WEIHNACHTEN EUCH ALLEN"/*M*/;
+var GIFT="N";
+var YEAR=2026,TEST=location.hash==="#test",st={};
+try{st=JSON.parse(localStorage.getItem("advent-raetsel")||"{}")}catch(e){st={}}
+function save(){try{localStorage.setItem("advent-raetsel",JSON.stringify(st))}catch(e){}}
+var pl=[];try{pl=JSON.parse(localStorage.getItem("advent-raetsel-pl")||"[]")}catch(e){pl=[]}
+var SOL=false;try{SOL=localStorage.getItem("advent-raetsel-sol")==="1"}catch(e){}
+function savePl(){try{localStorage.setItem("advent-raetsel-pl",JSON.stringify(pl))}catch(e){}}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function open_(n){return TEST||new Date()>=new Date(YEAR,11,n)}
+function isToday(n){var d=new Date();return d.getFullYear()===YEAR&&d.getMonth()===11&&d.getDate()===n}
+var LETS=LOES.replace(/[^A-Za-zÄÖÜäöüß]/g,"").toUpperCase().split("");
+(function(){var g=LETS.lastIndexOf(GIFT);if(g>=0)LETS.splice(g,1)})();
+var PERM=perm(LETS.length);
+function perm(n){var p=[],i,s=7919;for(i=0;i<n;i++)p[i]=i;for(i=n-1;i>0;i--){s=(s*16807)%2147483647;var j=s%(i+1),t=p[i];p[i]=p[j];p[j]=t}if(n>1&&p.every(function(v,i){return v===i}))p.push(p.shift());return p}
+function letter(n){return LETS[PERM[n-1]]||""}
+function isL(c){return /[A-Za-zÄÖÜäöüß]/.test(c)}
+var grid=document.getElementById("grid"),dlg=document.getElementById("dlg"),box=document.getElementById("box");
+(function(){var s=document.getElementById("snow");for(var i=0;i<26;i++){var f=document.createElement("i");f.style.left=Math.random()*100+"%";f.style.animationDuration=(9+Math.random()*10)+"s";f.style.animationDelay=(-Math.random()*16)+"s";f.style.fontSize=(9+Math.random()*10)+"px";f.textContent="❄";s.appendChild(f)}})();
+function render(){
+  grid.innerHTML="";var done=0;
+  R.forEach(function(d,i){var n=i+1,s=st[n],b=document.createElement("button");
+    b.className="door c"+(n%2)+(s?" "+s:"")+(!open_(n)?" locked":"")+(isToday(n)?" today":"");
+    b.innerHTML=s?'<span class="em">'+esc(d.e||"🎁")+'</span><small>'+n+'</small>'+(letter(n)?'<b class="lt">'+esc(letter(n))+'</b>':''):n;
+    b.setAttribute("aria-label","Türchen "+n);
+    if(s)done++;
+    b.onclick=function(){
+      if(!open_(n)){b.classList.add("shake");setTimeout(function(){b.classList.remove("shake")},400);info("Noch zu!","Dieses Türchen öffnet sich am "+n+". Dezember.");return}
+      riddle(n);if(!dlg.open)dlg.showModal()};
+    grid.appendChild(b)});
+  var sb=document.createElement("button");
+  sb.className="door c1 solv"+(SOL?" ok":"")+(!open_(24)?" locked":"");
+  sb.innerHTML='<span class="em">'+(SOL?"🎉":"🗝️")+"</span><small>Lösung</small>";
+  sb.setAttribute("aria-label","Türchen Lösung");
+  sb.onclick=function(){
+    if(!open_(24)){sb.classList.add("shake");setTimeout(function(){sb.classList.remove("shake")},400);info("Noch zu!","Das Lösungstürchen öffnet sich am 24. Dezember.");return}
+    solve();if(!dlg.open)dlg.showModal()};
+  grid.appendChild(sb);
+  document.getElementById("score").textContent=done+" von "+R.length+" Rätseln gelöst";
+  slots();
+}
+function slots(){
+  var h='<span class="sl on"><b>'+esc(GIFT)+"</b><i>0</i></span>";
+  R.forEach(function(d,i){var n=i+1;if(!letter(n))return;var got=!!st[n];h+='<span class="sl'+(got?" on":" mt")+'"><b>'+(got?esc(letter(n)):"")+"</b><i>"+n+"</i></span>"});
+  document.getElementById("slots").innerHTML='<div class="sr">'+h+"</div>"+(SOL?'<p class="win">🎉 Das Lösungswort ist gefunden!</p>':"");
+}
+function solve(){
+  var tiles='<span class="sl on"><b>'+esc(GIFT)+"</b><i>0</i></span>"+R.map(function(d,i){var n=i+1;return st[n]&&letter(n)?'<span class="sl on"><b>'+esc(letter(n))+"</b><i>"+n+"</i></span>":""}).join("");
+  if(SOL){
+    box.innerHTML='<div class="nr">Türchen 25 · Lösung</div><p class="good">Richtig! 🎉</p><div class="ans">'+esc(LOES)+'</div><p class="hint">'+esc(FINAL)+'</p><div class="row"><button class="btn" id="x">Weiter</button></div>';
+    document.getElementById("x").onclick=function(){dlg.close()};return}
+  box.innerHTML='<div class="nr">Türchen 25 · Lösung</div><p class="q">Bringt die gesammelten Buchstaben in die richtige Reihenfolge. Wie lautet das Lösungswort?</p><div class="sr" style="margin-bottom:14px">'+tiles+'</div><input class="fld" id="gs" autocomplete="off" placeholder="Euer Lösungswort" aria-label="Euer Lösungswort"><p class="hint" id="fb" aria-live="polite"></p><div class="row"><button class="btn" id="ck">Prüfen</button><button class="btn ghost" id="x">Schließen</button></div>';
+  var g=document.getElementById("gs"),fb=document.getElementById("fb");
+  document.getElementById("x").onclick=function(){dlg.close()};
+  function chk(){
+    if(norm(g.value)===norm(LOES)){SOL=true;try{localStorage.setItem("advent-raetsel-sol","1")}catch(e){}render();solve();return}
+    fb.textContent="Das ist es noch nicht. Ordnet die Buchstaben neu!";g.select()}
+  document.getElementById("ck").onclick=chk;
+  g.onkeydown=function(e){if(e.key==="Enter")chk()};
+}
+function info(nr,txt){box.innerHTML='<div class="nr">'+nr+'</div><p class="q">'+txt+'</p><div class="row"><button class="btn ghost" id="x">Schließen</button></div>';document.getElementById("x").onclick=function(){dlg.close()};if(!dlg.open)dlg.showModal()}
+function qh(q){return q.split("\n").map(function(l){return '<span class="ql'+(/[A-Za-zÄÖÜäöüß]/.test(l)?"":" big")+'">'+esc(l)+"</span>"}).join("")}
+function norm(s){return String(s).toLowerCase().replace(/ä/g,"a").replace(/ö/g,"o").replace(/ü/g,"u").replace(/ß/g,"ss").replace(/ae/g,"a").replace(/oe/g,"o").replace(/ue/g,"u").replace(/[^a-z0-9]/g,"")}
+function hit(d,v){var n=norm(v);if(!n)return false;return d.a.split("|").some(function(x){x=norm(x);return x&&(n===x||(x.length>=4&&n.indexOf(x)>=0))})}
+function riddle(n,fresh){
+  var d=R[n-1],s=st[n],em=!/[A-Za-zÄÖÜäöüß]/.test(d.q);
+  var h='<div class="nr">Türchen '+n+'</div><p class="q">'+qh(d.q)+"</p>";
+  if(s){
+    var all=R.every(function(d,i){return st[i+1]}),L=letter(n);
+    h+=(fresh&&s==="ok"?'<p class="good">Richtig! 🎉</p>':"")+'<div class="bigem">'+esc(d.e||"🎁")+'</div><div class="ans">'+esc(d.a.split("|")[0])+"</div>"+(L?'<p class="hint">Euer Buchstabe</p><div class="tile">'+esc(L)+"</div>":"")+(all?'<p class="hint" style="margin-top:14px">'+esc(FINAL)+"</p>":"")+'<div class="row" style="margin-top:14px"><button class="btn" id="x">Weiter</button></div>';
+    box.innerHTML=h;document.getElementById("x").onclick=function(){dlg.close()};return}
+  h+='<input class="fld" id="gs" autocomplete="off" placeholder="Eure Lösung" aria-label="Eure Lösung"><p class="hint" id="fb" aria-live="polite"></p><div class="row"><button class="btn" id="ck">Prüfen</button><button class="btn ghost" id="x">Schließen</button></div>';
+  box.innerHTML=h;
+  var g=document.getElementById("gs"),fb=document.getElementById("fb");
+  document.getElementById("x").onclick=function(){dlg.close()};
+  function chk(){
+    if(hit(d,g.value)){st[n]="ok";save();render();riddle(n,true);return}
+    fb.textContent="Das ist es leider nicht. Versucht es noch einmal!";
+    g.select()
+  }
+  document.getElementById("ck").onclick=chk;
+  g.onkeydown=function(e){if(e.key==="Enter")chk()};
+}
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+document.getElementById("ttl").textContent=TITLE;
+var CODE="WeihnachtenIstToll",adm=document.getElementById("adm"),ab=document.getElementById("abox");
+function msg(t){var m=document.getElementById("am");if(m)m.textContent=t}
+document.getElementById("gear").onclick=function(){
+  ab.innerHTML='<div class="nr">Einstellungen</div><p class="q">Code eingeben</p><input class="fld" id="cd" type="password" autocomplete="off" aria-label="Code"><p class="hint" id="am"></p><div class="row"><button class="btn" id="cg">Öffnen</button><button class="btn ghost" id="cx">Abbrechen</button></div>';
+  var inp=document.getElementById("cd");
+  function go(){if(inp.value===CODE)editor();else{msg("Der Code stimmt nicht.");inp.select()}}
+  document.getElementById("cg").onclick=go;
+  inp.onkeydown=function(e){if(e.key==="Enter")go()};
+  document.getElementById("cx").onclick=function(){adm.close()};
+  adm.showModal();inp.focus();
+};
+function editor(){
+  var h='<div class="nr">Einstellungen</div><label class="lb" for="ft">Überschrift</label><input class="fld" id="ft" value="'+esc(TITLE)+'"><label class="lb" for="fl">Lösungssatz (ein Buchstabe pro Türchen, Leerzeichen erlaubt)</label><input class="fld" id="fl" value="'+esc(LOES)+'">';
+  R.forEach(function(d,i){h+='<div class="rw"><label>Türchen '+(i+1)+'</label><textarea class="fld fq" rows="3" aria-label="Rätsel '+(i+1)+'">'+esc(d.q)+'</textarea><input class="fld fa" placeholder="Richtige Lösungen, mit | getrennt" aria-label="Lösungen '+(i+1)+'" value="'+esc(d.a)+'"><input class="fld fe" placeholder="Bild (Emoji)" aria-label="Bild '+(i+1)+'" value="'+esc(d.e||"")+'"></div>'});
+  h+='<label class="lb" for="ff">Text nach dem letzten Rätsel</label><textarea class="fld" id="ff" rows="3">'+esc(FINAL)+'</textarea><p class="hint" id="am" aria-live="polite"></p><div class="row"><button class="btn" id="sv">Speichern</button><button class="btn no" id="rs">Spielstand zurücksetzen</button><button class="btn ghost" id="cl">Schließen</button></div>';
+  ab.innerHTML=h;
+  document.getElementById("cl").onclick=function(){adm.close()};
+  document.getElementById("rs").onclick=function(){if(confirm("Spielstand auf diesem Gerät wirklich löschen?")){st={};pl=[];SOL=false;try{localStorage.setItem("advent-raetsel-sol","0")}catch(e){}save();savePl();render();msg("Spielstand gelöscht.")}};
+  document.getElementById("sv").onclick=saveAll;
+}
+async function saveAll(){
+  var rs=[].map.call(ab.querySelectorAll(".rw"),function(r){return{q:r.querySelector(".fq").value.trim(),a:r.querySelector(".fa").value.trim(),e:r.querySelector(".fe").value.trim()}});
+  var t=document.getElementById("ft").value.trim()||TITLE,f=document.getElementById("ff").value.trim(),l=document.getElementById("fl").value.trim().toUpperCase();
+  function js(v){return JSON.stringify(v).replace(/</g,"\\u003c")}
+  try{
+    var art=await claude.use("artifact");
+    if(!art){msg("Speichern geht nur, wenn du als Besitzer in Claude angemeldet bist.");return}
+    var c=document.documentElement.cloneNode(true);
+    ["grid","box","abox","slots","snow"].forEach(function(id){c.querySelector("#"+id).innerHTML=""});
+    [].forEach.call(c.querySelectorAll("dialog"),function(d){d.removeAttribute("open")});
+    var s="<!DOCTYPE html>\n"+c.outerHTML;
+    s=s.replace(/\/\*D\*\/[\s\S]*?\/\*E\*\//,function(){return"/*D*/"+js(rs)+"/*E*/"})
+       .replace(/\/\*F\*\/[\s\S]*?\/\*G\*\//,function(){return"/*F*/"+js(f)+"/*G*/"})
+       .replace(/\/\*T\*\/[\s\S]*?\/\*U\*\//,function(){return"/*T*/"+js(t)+"/*U*/"})
+       .replace(/\/\*L\*\/[\s\S]*?\/\*M\*\//,function(){return"/*L*/"+js(l)+"/*M*/"});
+    msg("Wird gespeichert …");
+    await art.publish(s);
+  }catch(e){
+    msg(e&&(e.code==="not_writer"||e.code==="not_granted")?"Speichern ist nur für den Besitzer des Kalenders möglich.":"Speichern hat nicht geklappt. Bitte noch einmal versuchen.")
+  }
+}
+render();
+</script>
+
+
+</body></html>
